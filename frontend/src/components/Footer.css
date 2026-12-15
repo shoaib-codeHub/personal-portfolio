@@ -1,0 +1,566 @@
+/* ========================================
+   FOOTER — PEREGRINE PORTFOLIO
+   Matching Navbar behavior and styling
+======================================== */
+
+.site-footer {
+    position: relative;
+    overflow: hidden;
+    padding: 72px 7% 0;
+
+    background:
+        radial-gradient(circle at 10% 0%,
+            rgba(224, 165, 38, 0.07),
+            transparent 28%),
+        #10141a;
+
+    color: #f2efe9;
+    border-top: 1px solid rgba(224, 165, 38, 0.2);
+
+    animation: footerEnter 0.65s ease-out both;
+
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+/* Subtle gold highlight */
+
+.site-footer::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 7%;
+
+    width: 70px;
+    height: 1px;
+
+    background: #e0a526;
+    box-shadow: 0 0 12px rgba(224, 165, 38, 0.5);
+}
+
+.footer-container {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+.footer-main {
+    display: grid;
+    grid-template-columns: 1.5fr 0.7fr 1fr;
+    gap: 70px;
+
+    padding-bottom: 58px;
+}
+
+
+.footer-logo {
+    display: inline-flex;
+    align-items: center;
+    width: 190px;
+    max-width: 100%;
+    text-decoration: none;
+    outline-offset: 5px;
+}
+
+.footer-logo-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    object-position: left center;
+    filter: none;
+    mix-blend-mode: normal;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.footer-logo:hover .footer-logo-image {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+@media (max-width: 480px) {
+    .footer-logo {
+        width: 165px;
+    }
+}
+
+/* ========================================
+   DESCRIPTION
+======================================== */
+
+.footer-bio {
+    margin: 22px 0;
+
+    color: #aab3bf;
+    font-size: 0.91rem;
+    line-height: 1.9;
+}
+
+/* ========================================
+   SOCIAL LINKS
+======================================== */
+
+.footer-socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 11px;
+}
+
+.footer-social-link {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    width: 42px;
+    height: 42px;
+
+    border: 1px solid rgba(195, 201, 209, 0.15);
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, 0.025);
+    color: #b9c1cb;
+
+    text-decoration: none;
+
+    transition:
+        color 0.25s ease,
+        border-color 0.25s ease,
+        background-color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.footer-social-link svg {
+    display: block;
+    width: 19px;
+    height: 19px;
+
+    transition: transform 0.25s ease;
+}
+
+.footer-social-link:hover {
+    transform: translateY(-3px);
+
+    border-color: rgba(224, 165, 38, 0.55);
+    background: rgba(224, 165, 38, 0.09);
+    color: #e0a526;
+
+    box-shadow: 0 5px 15px rgba(224, 165, 38, 0.08);
+}
+
+.footer-social-link:hover svg {
+    transform: scale(1.08);
+}
+
+.footer-social-letter {
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* ========================================
+   FOOTER COLUMNS
+======================================== */
+
+.footer-column {
+    min-width: 0;
+}
+
+.footer-column h3 {
+    margin: 7px 0 23px;
+
+    color: #f2efe9;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.footer-column h3::after {
+    display: block;
+    content: "";
+
+    width: 28px;
+    height: 2px;
+    margin-top: 12px;
+
+    background: #e0a526;
+    border-radius: 2px;
+
+    transition:
+        width 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.footer-column:hover h3::after {
+    width: 42px;
+    box-shadow: 0 0 10px rgba(224, 165, 38, 0.25);
+}
+
+/* ========================================
+   QUICK NAVIGATION
+======================================== */
+
+.footer-column ul {
+    display: grid;
+    gap: 13px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.footer-column li {
+    min-width: 0;
+}
+
+.footer-column li a {
+    position: relative;
+
+    display: inline-block;
+    max-width: 100%;
+
+    padding: 2px 0;
+
+    color: #aab3bf;
+    font-size: 0.88rem;
+    line-height: 1.7;
+    text-decoration: none;
+
+    transition:
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+/* Animated gold underline, like the Navbar */
+
+.footer-column li a::after {
+    position: absolute;
+    content: "";
+
+    left: 0;
+    bottom: 0;
+
+    width: 100%;
+    height: 1px;
+
+    background: #e0a526;
+    border-radius: 2px;
+
+    transform: scaleX(0);
+    transform-origin: right;
+
+    transition: transform 0.3s ease;
+}
+
+.footer-column li a:hover {
+    color: #f2efe9;
+    transform: translateX(4px);
+}
+
+.footer-column li a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* ========================================
+   CONTACT INFORMATION
+======================================== */
+
+.footer-contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 17px;
+}
+
+.footer-contact h3 {
+    margin-bottom: 4px;
+}
+
+.footer-contact>a,
+.footer-location {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.footer-contact>a {
+    color: #aab3bf;
+    font-size: 0.88rem;
+    line-height: 1.7;
+    text-decoration: none;
+
+    transition:
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.footer-contact>a:hover {
+    color: #e0a526;
+    transform: translateX(3px);
+}
+
+.footer-contact-label {
+    color: #e0a526;
+
+    font-size: 0.73rem;
+    font-weight: 600;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+}
+
+.footer-location {
+    color: #aab3bf;
+    font-size: 0.88rem;
+    line-height: 1.7;
+}
+
+/* Contact CTA added in Footer.jsx */
+
+.footer-contact>a.footer-contact-cta {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    margin-top: 3px;
+    padding: 10px 16px;
+
+    border: 1px solid rgba(224, 165, 38, 0.45);
+    border-radius: 7px;
+
+    background: rgba(224, 165, 38, 0.07);
+    color: #e0a526;
+
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.5;
+
+    transition:
+        color 0.25s ease,
+        border-color 0.25s ease,
+        background-color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.footer-contact>a.footer-contact-cta:hover {
+    transform: translateY(-2px);
+
+    border-color: #e0a526;
+    background: rgba(224, 165, 38, 0.14);
+    color: #f2efe9;
+
+    box-shadow: 0 5px 18px rgba(224, 165, 38, 0.1);
+}
+
+/* ========================================
+   FOOTER BOTTOM
+======================================== */
+
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 22px 0;
+
+    border-top: 1px solid rgba(195, 201, 209, 0.1);
+}
+
+.footer-bottom p {
+    margin: 0;
+
+    color: #8792a0;
+    font-size: 0.8rem;
+    line-height: 1.7;
+}
+
+/* Back to top */
+
+.footer-back-to-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    color: #b9c1cb;
+    font-size: 0.82rem;
+    text-decoration: none;
+
+    transition:
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.footer-back-to-top span {
+    display: inline-block;
+
+    color: #e0a526;
+    font-size: 1rem;
+
+    transition: transform 0.25s ease;
+}
+
+.footer-back-to-top:hover {
+    color: #e0a526;
+    transform: translateY(-2px);
+}
+
+.footer-back-to-top:hover span {
+    transform: translateY(-3px);
+}
+
+/* ========================================
+   KEYBOARD ACCESSIBILITY
+======================================== */
+
+.site-footer a:focus-visible {
+    outline: 2px solid #e0a526;
+    outline-offset: 5px;
+    border-radius: 3px;
+}
+
+/* ========================================
+   ENTRANCE ANIMATION
+======================================== */
+
+@keyframes footerEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 900px) {
+    .site-footer {
+        padding: 60px 5% 0;
+    }
+
+    .site-footer::before {
+        left: 5%;
+    }
+
+    .footer-main {
+        grid-template-columns: 1.3fr 0.7fr;
+        gap: 42px;
+    }
+
+    .footer-contact {
+        grid-column: 1 / -1;
+    }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 560px) {
+    .site-footer {
+        padding: 48px 6% 0;
+    }
+
+    .site-footer::before {
+        left: 6%;
+    }
+
+    .footer-main {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 36px;
+        padding-bottom: 38px;
+    }
+
+    .footer-brand {
+        max-width: 100%;
+    }
+
+    .footer-contact {
+        grid-column: auto;
+    }
+
+    .footer-column h3 {
+        margin-bottom: 19px;
+    }
+
+    .footer-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+
+        padding: 20px 0;
+    }
+}
+
+/* ========================================
+   SMALL PHONES
+======================================== */
+
+@media (max-width: 380px) {
+    .site-footer {
+        padding-right: 5%;
+        padding-left: 5%;
+    }
+
+    .footer-logo {
+        gap: 10px;
+    }
+
+    .footer-logo-mark {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+
+    .footer-logo-text {
+        font-size: 0.92rem;
+    }
+
+    .footer-logo-text small {
+        font-size: 0.7rem;
+    }
+
+    .footer-social-link {
+        width: 39px;
+        height: 39px;
+    }
+}
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .site-footer,
+    .site-footer *,
+    .site-footer::before {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .footer-logo:hover .footer-logo-mark,
+    .footer-social-link:hover,
+    .footer-column li a:hover,
+    .footer-contact>a:hover,
+    .footer-back-to-top:hover,
+    .footer-back-to-top:hover span {
+        transform: none;
+    }
+}

@@ -1,0 +1,93 @@
+
+/* ========================================
+   HOME PAGE LAYOUT
+   Hero styles are in Hero.css.
+   Preview section/card styles are in PreviewSection.css.
+======================================== */
+
+.home-page {
+    width: 100%;
+    min-width: 0;
+    min-height: 100vh;
+    overflow-x: clip;
+    background: #14181f;
+    color: #f2efe9;
+    box-sizing: border-box;
+    font-family: "DM Sans", sans-serif;
+}
+
+/* Consistent box sizing */
+.home-page *,
+.home-page *::before,
+.home-page *::after {
+    box-sizing: border-box;
+}
+
+/* Each top-level section fills the available page width. */
+.home-page > * {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Prevent long dynamic API content from causing overflow. */
+.home-page .preview-card,
+.home-page .preview-section,
+.home-page .preview-grid {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.home-page .preview-card {
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+/* Loading and error messages */
+.home-page .error,
+.home-page .section-error,
+.home-page .loading {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+/* Responsive layout safeguards */
+@media (max-width: 768px) {
+    .home-page {
+        min-height: 100vh;
+    }
+
+    .home-page > * {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .home-page .preview-card {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .home-page {
+        overflow-x: clip;
+    }
+
+    .home-page .preview-card,
+    .home-page .error,
+    .home-page .section-error,
+    .home-page .loading {
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .home-page *,
+    .home-page *::before,
+    .home-page *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
